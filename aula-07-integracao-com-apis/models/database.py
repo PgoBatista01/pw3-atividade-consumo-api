@@ -3,12 +3,6 @@ from flask_sqlalchemy import SQLAlchemy
 
 # Carregando o SQLAlchemy em uma variável
 db = SQLAlchemy()
-
-
-# ==========================================
-# TABELA DE LIVROS
-# ==========================================
-
 class Livro(db.Model):
 
     # Nome da tabela no banco
