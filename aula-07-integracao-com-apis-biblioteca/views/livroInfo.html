@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div
+    class="container mt-4"
+    style="background-color: #f0f0f0; border-radius: 8px;"
+>
+
+    <div class="row">
+
+        <div class="col-md-8 m-auto">
+
+            <!-- VOLTAR -->
+            <a
+                href="{{ url_for('apilivros') }}"
+                class="btn btn-dark mb-3"
+            >
+                VOLTAR PARA OS LIVROS
+            </a>
+
+
+            <!-- CARD DO LIVRO -->
+
+            <div class="card">
+
+                <!-- CAPA -->
+
+                {% if livroInfo.formats['image/jpeg'] %}
+
+                <img
+                    src="{{ livroInfo.formats['image/jpeg'] }}"
+                    class="card-img-top"
+                    alt="Capa de {{ livroInfo.title }}"
+                    style="max-height: 450px; object-fit: contain;"
+                >
+
+                {% endif %}
+
+
+                <div class="card-body">
+
+                    <!-- TÍTULO -->
+
+                    <h2>
+                        {{ livroInfo.title }}
+                    </h2>
+
+                    <hr>
+
+
+                    <!-- AUTOR -->
+
+                    <p>
+                        <strong>Autor(es):</strong>
+
+                        {% for autor in livroInfo.authors %}
+
+                            {{ autor.name }}
+
+                            {% if not loop.last %}
+                                ,
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </p>
+
+
+                    <!-- IDIOMA -->
+
+                    <p>
+                        <strong>Idioma(s):</strong>
+
+                        {% for idioma in livroInfo.languages %}
+
+                            {{ idioma }}
+
+                            {% if not loop.last %}
+                                ,
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </p>
+
+
+                    <!-- DATA DE COPYRIGHT -->
+
+                    {% if livroInfo.copyright is not none %}
+
+                    <p>
+                        <strong>Copyright:</strong>
+
+                        {% if livroInfo.copyright %}
+                            Sim
+                        {% else %}
+                            Não
+                        {% endif %}
+
+                    </p>
+
+                    {% endif %}
+
+
+                    <!-- DOWNLOADS -->
+
+                    <p>
+                        <strong>Downloads:</strong>
+                        {{ livroInfo.download_count }}
+                    </p>
+
+
+                    <!-- ASSUNTOS -->
+
+                    {% if livroInfo.subjects %}
+
+                    <p>
+                        <strong>Assuntos:</strong>
+                    </p>
+
+                    <ul>
+
+                        {% for assunto in livroInfo.subjects %}
+
+                        <li>
+                            {{ assunto }}
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                    {% endif %}
+
+
+                    <hr>
+
+
+                    <!-- BOTÃO PARA LER -->
+
+                    {% if livroInfo.formats['text/html'] %}
+
+                    <a
+                        href="{{ livroInfo.formats['text/html'] }}"
+                        class="btn btn-warning"
+                        target="_blank"
+                    >
+                        📖 LER LIVRO
+                    </a>
+
+                    {% endif %}
+
+
+                    <!-- TEXTO TXT -->
+
+                    {% if livroInfo.formats['text/plain'] %}
+
+                    <a
+                        href="{{ livroInfo.formats['text/plain'] }}"
+                        class="btn btn-secondary"
+                        target="_blank"
+                    >
+                        📄 TEXTO TXT
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

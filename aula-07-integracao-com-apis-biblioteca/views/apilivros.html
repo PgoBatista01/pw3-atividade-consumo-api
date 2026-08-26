@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container" style="background-color: #f0f0f0; border-radius: 8px">
+
+    <div class="row">
+
+        {% for livro in listaLivros %}
+
+        <div class="col-md-3 m-auto mt-4">
+
+            <div class="card" style="width: 16rem;">
+
+                <!-- CAPA DO LIVRO -->
+                <img 
+                    src="{{ livro.formats['image/jpeg'] }}"
+                    alt="Capa do livro {{ livro.title }}"
+                    class="card-img-top"
+                >
+
+                <div class="card-body">
+
+                    <!-- TÍTULO -->
+                    <h5>{{ livro.title }}</h5>
+
+
+                    <!-- AUTOR -->
+                    <p>
+                        <strong>Autor:</strong>
+
+                        {% for autor in livro.authors %}
+                            {{ autor.name }}
+                        {% endfor %}
+                    </p>
+
+
+                    <!-- IDIOMA -->
+                    <p>
+                        <strong>Idioma:</strong>
+
+                        {% for idioma in livro.languages %}
+                            {{ idioma }}
+                        {% endfor %}
+                    </p>
+
+
+                    <!-- BOTÃO DE MAIS INFORMAÇÕES -->
+                    <a 
+                        href="{{ url_for('livro_info', id=livro.id) }}"
+                        class="btn btn-warning"
+                    >
+                        + Info
+                    </a>
+
+
+                    <!-- BOTÃO PARA LER -->
+                    {% if livro.formats['text/html'] %}
+
+                    <a 
+                        href="{{ livro.formats['text/html'] }}"
+                        class="btn btn-dark"
+                        target="_blank"
+                    >
+                        Ler
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock content %}

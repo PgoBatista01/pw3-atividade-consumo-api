@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Gerenciamento de Categorias</h2>
+
+    <p>Cadastre e visualize as categorias disponíveis na Biblioteca da Flor Dourada.</p>
+
+    <br>
+
+    <details>
+
+        <summary>[ Cadastrar Nova Categoria ]</summary>
+
+        <div class="col-md-4 mt-3">
+
+            <form
+                action="{{ url_for('biblioteca_categoria') }}"
+                method="post"
+            >
+
+                <input
+                    type="text"
+                    name="nome"
+                    placeholder="Nome da categoria"
+                    class="form-control"
+                    required
+                >
+
+                <br>
+
+                <input
+                    type="submit"
+                    value="Cadastrar"
+                    class="btn btn-success"
+                >
+
+                <input
+                    type="reset"
+                    value="Limpar"
+                    class="btn btn-danger"
+                >
+
+            </form>
+
+        </div>
+
+    </details>
+
+    <hr>
+
+    <h3>Categorias Cadastradas</h3>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Nome da Categoria</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for categoria in categorias %}
+
+            <tr>
+                <td>{{ categoria.id }}</td>
+                <td>{{ categoria.nome }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock content %}

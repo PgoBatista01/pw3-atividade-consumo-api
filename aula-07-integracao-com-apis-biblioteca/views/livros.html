@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container mt-4">
+
+    <div class="text-center">
+
+        <h1>Biblioteca da Flor Dourada</h1>
+
+        <h2>Livro em destaque</h2>
+
+        <p>
+            Conheça um dos livros em destaque da nossa biblioteca.
+        </p>
+
+    </div>
+
+    <hr>
+
+
+    <!-- LIVRO EM DESTAQUE -->
+
+    <div class="card mx-auto" style="max-width: 600px;">
+
+        <div class="card-body">
+
+            <h3 class="card-title">
+                {{ titulo }}
+            </h3>
+
+            <ul>
+
+                <li>
+                    <strong>Autor:</strong>
+                    {{ autor }}
+                </li>
+
+                <li>
+                    <strong>Ano de publicação:</strong>
+                    {{ ano }}
+                </li>
+
+                <li>
+                    <strong>Idade da obra:</strong>
+                    {{ 2026 - ano }} anos
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <hr>
+
+
+    <!-- AUTORES -->
+
+    <h3>Autores em destaque</h3>
+
+    <ol>
+
+        {% for autor in autores %}
+
+        <li>
+            {{ autor }}
+        </li>
+
+        {% endfor %}
+
+    </ol>
+
+
+    <hr>
+
+
+    <!-- LINK PARA API -->
+
+    <div class="text-center">
+
+        <h3> Quer descobrir mais livros?</h3>
+
+        <p>
+            Explore milhares de livros disponíveis na API Gutendex.
+        </p>
+
+        <a
+            href="{{ url_for('apilivros') }}"
+            class="btn btn-warning"
+        >
+            Explorar livros
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock content %}

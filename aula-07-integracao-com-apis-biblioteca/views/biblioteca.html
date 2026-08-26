@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Acervo da Biblioteca</h2>
+
+    <p>Gerencie os livros da Biblioteca da Flor Dourada.</p>
+
+    <br>
+
+    <details>
+
+        <summary>[ Cadastrar Novo Livro ]</summary>
+
+        <div class="col-md-4 mt-3">
+
+            <form action="{{ url_for('biblioteca') }}" method="POST">
+
+                <input
+                    type="text"
+                    name="titulo"
+                    placeholder="Título do livro"
+                    class="form-control"
+                    required
+                >
+
+                <br>
+
+                <input
+                    type="text"
+                    name="autor"
+                    placeholder="Nome do autor"
+                    class="form-control"
+                    required
+                >
+
+                <br>
+
+                <input
+                    type="number"
+                    name="ano"
+                    placeholder="Ano de publicação"
+                    class="form-control"
+                    required
+                >
+
+                <br>
+
+                <input
+                    type="text"
+                    name="categoria"
+                    placeholder="Categoria"
+                    class="form-control"
+                    required
+                >
+
+                <br>
+
+                <input
+                    type="submit"
+                    value="Cadastrar"
+                    class="btn btn-success"
+                >
+
+                <input
+                    type="reset"
+                    value="Limpar"
+                    class="btn btn-danger"
+                >
+
+            </form>
+
+        </div>
+
+    </details>
+
+    <hr>
+
+    <h3>Livros Cadastrados</h3>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Ano</th>
+                <th>Categoria</th>
+                <th colspan="2" style="text-align: center;">
+                    Ações
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for livro in livros %}
+
+            <tr>
+
+                <td>{{ livro.id }}</td>
+                <td>{{ livro.titulo }}</td>
+                <td>{{ livro.autor }}</td>
+                <td>{{ livro.ano }}</td>
+                <td>{{ livro.categoria }}</td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for('editar_livro', id=livro.id) }}"
+                        class="btn btn-warning"
+                    >
+                        Editar
+                    </a>
+
+                </td>
+
+                <td style="text-align: center;">
+
+                    <a
+                        href="{{ url_for('biblioteca', id=livro.id) }}"
+                        class="btn btn-danger"
+                        onclick="return confirm('Deseja mesmo excluir este livro?')"
+                    >
+                        Excluir
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock content %}

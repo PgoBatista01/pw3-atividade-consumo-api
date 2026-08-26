@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container col-md-4">
+
+    <div class="card mt-5">
+
+        <div class="card-header text-center">
+
+            <h2>LOGIN</h2>
+
+            <p>
+                Biblioteca da Flor Dourada
+            </p>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <!-- FORMULÁRIO DE LOGIN -->
+
+            <form
+                action="{{ url_for('login') }}"
+                method="POST"
+            >
+
+                <!-- E-MAIL -->
+
+                <label for="email">
+                    E-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Insira seu e-mail"
+                    required
+                >
+
+                <br>
+
+
+                <!-- SENHA -->
+
+                <label for="senha">
+                    Senha
+                </label>
+
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    class="form-control"
+                    placeholder="Insira sua senha"
+                    required
+                >
+
+                <br>
+
+
+                <!-- BOTÃO -->
+
+                <button
+                    type="submit"
+                    class="btn btn-warning w-100"
+                >
+                    Entrar
+                </button>
+
+            </form>
+
+
+            <hr>
+
+
+            <!-- CADASTRO -->
+
+            <div class="text-center">
+
+                <h6>
+                    Não possui uma conta?
+                </h6>
+
+                <a
+                    href="{{ url_for('cadastro') }}"
+                    class="btn btn-outline-dark"
+                >
+                    CADASTRE-SE
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container mt-4">
+
+    <h1> Categorias da Biblioteca</h1>
+
+    <hr>
+
+    <h2>Categoria em destaque:</h2>
+
+    {% for categoria in listaCategorias %}
+
+        {% if loop.first %}
+
+            <details>
+
+                <summary>{{ categoria }}</summary>
+
+                <p>
+                    Explore livros da categoria
+                    <strong>{{ categoria }}</strong>
+                    na Biblioteca da Flor Dourada.
+                </p>
+
+            </details>
+
+        {% endif %}
+
+    {% endfor %}
+
+
+    <hr>
+
+    <h2>Lista de Categorias</h2>
+
+    <ol>
+
+        {% for categoria in listaCategorias %}
+
+            <li>
+                {{ categoria }}
+            </li>
+
+        {% endfor %}
+
+    </ol>
+
+
+    <hr>
+
+    <h3>Adicionar nova categoria</h3>
+
+    <form
+        action="{{ url_for('categorias') }}"
+        method="POST"
+    >
+
+        <label for="novaCategoria">
+            Nome da Categoria:
+        </label>
+
+        <input
+            type="text"
+            id="novaCategoria"
+            name="novaCategoria"
+            placeholder="Ex.: Fantasia"
+            class="form-control"
+            required
+        >
+
+        <br>
+
+        <input
+            type="submit"
+            value="Cadastrar"
+            class="btn btn-success"
+        >
+
+    </form>
+
+</main>
+
+{% endblock content %}
