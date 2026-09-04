@@ -12,155 +12,210 @@
 
     <hr>
 
-    <!-- FORMULÁRIO -->
 
-    <form
-        action="{{ url_for('cadlivros') }}"
-        method="post"
-    >
+    <!-- ==========================================
+         FORMULÁRIO
+         ========================================== -->
 
-        <!-- TÍTULO -->
+    <div class="card mb-4">
 
-        <label for="titulo">
-            Título
-        </label>
+        <div class="card-body">
 
-        <input
-            type="text"
-            id="titulo"
-            name="titulo"
-            placeholder="Insira o título do livro."
-            required
-            class="form-control"
-        >
-
-        <br>
+            <form
+                action="{{ url_for('cadlivros') }}"
+                method="POST"
+            >
 
 
-        <!-- AUTOR -->
+                <!-- TÍTULO -->
 
-        <label for="autor">
-            Autor
-        </label>
+                <div class="mb-3">
 
-        <input
-            type="text"
-            id="autor"
-            name="autor"
-            placeholder="Insira o nome do autor."
-            required
-            class="form-control"
-        >
+                    <label for="titulo">
+                        Título
+                    </label>
 
-        <br>
+                    <input
+                        type="text"
+                        id="titulo"
+                        name="titulo"
+                        placeholder="Insira o título do livro"
+                        required
+                        class="form-control"
+                    >
 
-
-        <!-- ANO -->
-
-        <label for="ano">
-            Ano de publicação
-        </label>
-
-        <input
-            type="number"
-            id="ano"
-            name="ano"
-            placeholder="Insira o ano de publicação."
-            required
-            class="form-control"
-        >
-
-        <br>
+                </div>
 
 
-        <!-- CATEGORIA -->
+                <!-- AUTOR -->
 
-        <label for="categoria">
-            Categoria
-        </label>
+                <div class="mb-3">
 
-        <input
-            type="text"
-            id="categoria"
-            name="categoria"
-            placeholder="Insira a categoria do livro."
-            required
-            class="form-control"
-        >
+                    <label for="autor">
+                        Autor
+                    </label>
 
-        <br>
+                    <input
+                        type="text"
+                        id="autor"
+                        name="autor"
+                        placeholder="Insira o nome do autor"
+                        required
+                        class="form-control"
+                    >
+
+                </div>
 
 
-        <!-- BOTÕES -->
+                <!-- ANO -->
 
-        <input
-            type="submit"
-            value="Cadastrar"
-            class="btn btn-success"
-        >
+                <div class="mb-3">
 
-        <input
-            type="reset"
-            value="Limpar"
-            class="btn btn-danger"
-        >
+                    <label for="ano">
+                        Ano de publicação
+                    </label>
 
-    </form>
+                    <input
+                        type="number"
+                        id="ano"
+                        name="ano"
+                        placeholder="Insira o ano de publicação"
+                        required
+                        class="form-control"
+                        min="0"
+                    >
 
-    <br>
+                </div>
+
+
+                <!-- CATEGORIA -->
+
+                <div class="mb-3">
+
+                    <label for="categoria">
+                        Categoria
+                    </label>
+
+                    <input
+                        type="text"
+                        id="categoria"
+                        name="categoria"
+                        placeholder="Insira a categoria do livro"
+                        required
+                        class="form-control"
+                    >
+
+                </div>
+
+
+                <!-- BOTÕES -->
+
+                <button
+                    type="submit"
+                    class="btn btn-success"
+                >
+                    ➕ Cadastrar
+                </button>
+
+
+                <button
+                    type="reset"
+                    class="btn btn-danger"
+                >
+                    Limpar
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
 
     <hr>
 
 
-    <!-- LIVROS CADASTRADOS -->
+    <!-- ==========================================
+         LIVROS CADASTRADOS
+         ========================================== -->
 
-    <h4>📚 Livros cadastrados</h4>
-
-    <table class="table table-bordered table-hover">
-
-        <thead class="table-warning">
-
-            <tr>
-
-                <th>Título</th>
-                <th>Autor</th>
-                <th>Ano</th>
-                <th>Categoria</th>
-
-            </tr>
-
-        </thead>
+    <h4>
+        📚 Livros cadastrados
+    </h4>
 
 
-        <tbody>
+    {% if listaLivros %}
 
-            {% for livro in listaLivros %}
 
-            <tr>
+        <div class="table-responsive">
 
-                <td>
-                    {{ livro.titulo }}
-                </td>
+            <table class="table table-bordered table-hover">
 
-                <td>
-                    {{ livro.autor }}
-                </td>
+                <thead>
 
-                <td>
-                    {{ livro.ano }}
-                </td>
+                    <tr>
 
-                <td>
-                    {{ livro.categoria }}
-                </td>
+                        <th>Título</th>
 
-            </tr>
+                        <th>Autor</th>
 
-            {% endfor %}
+                        <th>Ano</th>
 
-        </tbody>
+                        <th>Categoria</th>
 
-    </table>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for livro in listaLivros %}
+
+                    <tr>
+
+                        <td>
+                            {{ livro['titulo'] }}
+                        </td>
+
+                        <td>
+                            {{ livro['autor'] }}
+                        </td>
+
+                        <td>
+                            {{ livro['ano'] }}
+                        </td>
+
+                        <td>
+                            {{ livro['categoria'] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    {% else %}
+
+
+        <div class="alert alert-warning">
+
+            Nenhum livro foi cadastrado ainda.
+
+        </div>
+
+
+    {% endif %}
+
 
 </div>
 

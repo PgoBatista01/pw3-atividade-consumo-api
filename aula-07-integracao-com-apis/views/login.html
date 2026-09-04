@@ -2,95 +2,113 @@
 
 {% block content %}
 
-<div class="container col-md-4">
+<div class="container mt-5 mb-5">
 
-    <div class="card mt-5">
+    <div class="row justify-content-center">
 
-        <div class="card-header text-center">
+        <div class="col-md-5 col-lg-4">
 
-            <h2>LOGIN</h2>
+            <div class="card">
 
-            <p>
-                Biblioteca da Flor Dourada
-            </p>
+                <!-- CABEÇALHO -->
 
-        </div>
+                <div class="card-header text-center">
 
+                    <h2>
+                        🔐 LOGIN
+                    </h2>
 
-        <div class="card-body">
+                    <p>
+                        Biblioteca da Flor Dourada
+                    </p>
 
-            <!-- FORMULÁRIO DE LOGIN -->
-
-            <form
-                action="{{ url_for('login') }}"
-                method="POST"
-            >
-
-                <!-- E-MAIL -->
-
-                <label for="email">
-                    E-mail
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    class="form-control"
-                    placeholder="Insira seu e-mail"
-                    required
-                >
-
-                <br>
+                </div>
 
 
-                <!-- SENHA -->
+                <!-- CORPO -->
 
-                <label for="senha">
-                    Senha
-                </label>
+                <div class="card-body">
 
-                <input
-                    type="password"
-                    id="senha"
-                    name="senha"
-                    class="form-control"
-                    placeholder="Insira sua senha"
-                    required
-                >
+                    <!-- FORMULÁRIO -->
 
-                <br>
+                    <form
+                        action="{{ url_for('login') }}"
+                        method="POST"
+                    >
 
+                        <!-- E-MAIL -->
 
-                <!-- BOTÃO -->
+                        <div class="mb-3">
 
-                <button
-                    type="submit"
-                    class="btn btn-warning w-100"
-                >
-                    Entrar
-                </button>
+                            <label for="email">
+                                📧 E-mail
+                            </label>
 
-            </form>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="Insira seu e-mail"
+                                required
+                            >
 
-
-            <hr>
+                        </div>
 
 
-            <!-- CADASTRO -->
+                        <!-- SENHA -->
 
-            <div class="text-center">
+                        <div class="mb-3">
 
-                <h6>
-                    Não possui uma conta?
-                </h6>
+                            <label for="senha">
+                                🔒 Senha
+                            </label>
 
-                <a
-                    href="{{ url_for('cadastro') }}"
-                    class="btn btn-outline-dark"
-                >
-                    CADASTRE-SE
-                </a>
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                class="form-control"
+                                placeholder="Insira sua senha"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- BOTÃO ENTRAR -->
+
+                        <button
+                            type="submit"
+                            class="btn btn-warning w-100"
+                        >
+                            🔑 Entrar
+                        </button>
+
+                    </form>
+
+
+                    <hr>
+
+
+                    <!-- CADASTRO -->
+
+                    <div class="text-center">
+
+                        <h6>
+                            Não possui uma conta?
+                        </h6>
+
+                        <a
+                            href="{{ url_for('cadastro') }}"
+                            class="btn btn-outline-dark"
+                        >
+                            📝 Cadastre-se
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 

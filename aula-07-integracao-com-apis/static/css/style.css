@@ -11,9 +11,7 @@
 
 /* ==========================================
    PALETA DE CORES
-   ========================================== */
 
-/*
    Roxo principal:       #362037
    Roxo médio:           #5A3A68
    Roxo claro:           #8B6A9C
@@ -28,7 +26,7 @@
    Branco:               #FFFDF8
 
    Marrom:               #4A3028
-*/
+   ========================================== */
 
 
 /* ==========================================
@@ -36,25 +34,18 @@
    ========================================== */
 
 body {
-
     font-family: 'Segoe UI', sans-serif;
-
     color: #362037;
-
     background-color: #FFF8E7;
 
     background-image: url("../imgs/wallpaper.png");
 
     background-size: cover;
-
     background-position: center;
-
     background-repeat: no-repeat;
-
     background-attachment: fixed;
 
     line-height: 1.6;
-
     min-height: 100vh;
 }
 
@@ -64,13 +55,9 @@ body {
    ========================================== */
 
 header {
-
     background-color: #362037;
-
     color: white;
-
     padding: 1rem;
-
     text-align: center;
 
     border-bottom: 5px solid #F4C542;
@@ -85,11 +72,8 @@ header {
    ========================================== */
 
 header img {
-
-    max-width: 200000px;
-
+    max-width: 250px;
     height: auto;
-
     border-radius: 0;
 }
 
@@ -99,7 +83,6 @@ header img {
    ========================================== */
 
 .navbar {
-
     background-color: #362037 !important;
 
     border-bottom: 2px solid #F4C542;
@@ -112,49 +95,36 @@ header img {
 /* Nome da biblioteca */
 
 .navbar-brand {
-
     color: #F4C542 !important;
-
     font-weight: bold;
-
     font-size: 1.2rem;
-
     transition: 0.3s;
 }
 
 
 .navbar-brand:hover {
-
     color: #FFE58A !important;
-
 }
 
 
 /* Links */
 
 .navbar .nav-link {
-
     color: #FFF8E7 !important;
-
     transition: 0.3s;
-
     margin-right: 5px;
 }
 
 
 .navbar .nav-link:hover {
-
     color: #F4C542 !important;
-
 }
 
 
 /* Link ativo */
 
 .navbar .nav-link.active {
-
     color: #F4C542 !important;
-
     font-weight: bold;
 }
 
@@ -162,13 +132,11 @@ header img {
 /* Botão mobile */
 
 .navbar-toggler {
-
     border-color: #F4C542 !important;
 }
 
 
 .navbar-toggler:focus {
-
     box-shadow:
         0 0 0 0.2rem rgba(244, 197, 66, 0.3);
 }
@@ -179,15 +147,11 @@ header img {
    ========================================== */
 
 main {
-
     width: 90%;
-
     max-width: 1300px;
-
     min-height: 100vh;
 
     margin: 1.5rem auto;
-
     padding: 1rem 3rem;
 
     background-color: rgba(255, 253, 248, 0.95);
@@ -198,7 +162,6 @@ main {
 
     box-shadow:
         0 8px 24px rgba(54, 32, 55, 0.15);
-
 }
 
 
@@ -207,7 +170,6 @@ main {
    ========================================== */
 
 .container {
-
     color: #362037;
 }
 
@@ -222,32 +184,24 @@ h3,
 h4,
 h5,
 h6 {
-
     font-weight: 600;
-
 }
 
 
 h1,
 h2 {
-
     color: #362037;
-
 }
 
 
 h3 {
-
     color: #5A3A68;
-
 }
 
 
 h4,
 h5 {
-
     color: #8B6A9C;
-
 }
 
 
@@ -255,7 +209,6 @@ h1,
 h2,
 h3,
 p {
-
     padding: 10px;
 }
 
@@ -265,9 +218,7 @@ p {
    ========================================== */
 
 p {
-
     color: #4A3028;
-
 }
 
 
@@ -276,19 +227,14 @@ p {
    ========================================== */
 
 a {
-
     color: #5A3A68;
-
     text-decoration: none;
-
     transition: 0.3s;
 }
 
 
 a:hover {
-
     color: #F4A900;
-
     text-decoration: none;
 }
 
@@ -298,9 +244,7 @@ a:hover {
    ========================================== */
 
 img {
-
     max-width: 100%;
-
     border-radius: 10px;
 }
 
@@ -310,7 +254,6 @@ img {
    ========================================== */
 
 main img {
-
     box-shadow:
         0 4px 12px rgba(54, 32, 55, 0.12);
 }
@@ -320,25 +263,29 @@ main img {
    BOTÕES
    ========================================== */
 
+.btn {
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
 
 /* Botão principal */
 
 .btn-primary {
-
     background-color: #5A3A68;
-
     border-color: #5A3A68;
-
     color: white;
 }
 
 
 .btn-primary:hover {
-
     background-color: #362037;
-
     border-color: #362037;
-
     color: white;
 }
 
@@ -346,21 +293,15 @@ main img {
 /* Botão escuro */
 
 .btn-dark {
-
     background-color: #362037;
-
     border-color: #362037;
-
     color: white;
 }
 
 
 .btn-dark:hover {
-
     background-color: #5A3A68;
-
     border-color: #5A3A68;
-
     color: white;
 }
 
@@ -368,23 +309,16 @@ main img {
 /* Botão dourado */
 
 .btn-warning {
-
     background-color: #F4C542;
-
     border-color: #F4C542;
-
     color: #362037;
-
     font-weight: 600;
 }
 
 
 .btn-warning:hover {
-
     background-color: #DFAF20;
-
     border-color: #DFAF20;
-
     color: #362037;
 }
 
@@ -392,60 +326,58 @@ main img {
 /* Botão vermelho */
 
 .btn-danger {
-
     background-color: #A84D68;
-
     border-color: #A84D68;
-
 }
 
 
 .btn-danger:hover {
-
     background-color: #843A52;
-
     border-color: #843A52;
-
 }
 
 
 /* Botão verde */
 
 .btn-success {
-
     background-color: #6D8B5B;
-
     border-color: #6D8B5B;
-
 }
 
 
 .btn-success:hover {
-
     background-color: #526D44;
-
     border-color: #526D44;
-
 }
 
 
 /* Botão secundário */
 
 .btn-secondary {
-
     background-color: #8B6A9C;
-
     border-color: #8B6A9C;
-
 }
 
 
 .btn-secondary:hover {
-
     background-color: #5A3A68;
-
     border-color: #5A3A68;
+}
 
+
+/* Botão de informações */
+
+.btn-info {
+    background-color: #8B6A9C;
+    border-color: #8B6A9C;
+    color: white;
+}
+
+
+.btn-info:hover {
+    background-color: #5A3A68;
+    border-color: #5A3A68;
+    color: white;
 }
 
 
@@ -453,22 +385,18 @@ main img {
    FORMULÁRIOS
    ========================================== */
 
-.form-control {
-
+.form-control,
+.form-select {
     border: 1px solid #CBB8D2;
-
     border-radius: 8px;
-
     color: #362037;
-
     background-color: #FFFDF8;
-
     padding: 10px;
 }
 
 
-.form-control:focus {
-
+.form-control:focus,
+.form-select:focus {
     border-color: #8B6A9C;
 
     box-shadow:
@@ -479,9 +407,7 @@ main img {
 
 
 .form-control::placeholder {
-
     color: #9B8C9E;
-
 }
 
 
@@ -490,11 +416,8 @@ main img {
    ========================================== */
 
 label {
-
     color: #362037;
-
     font-weight: 600;
-
     margin-bottom: 5px;
 }
 
@@ -504,7 +427,6 @@ label {
    ========================================== */
 
 .card {
-
     border-radius: 12px;
 
     border: 1px solid #E8D9C8;
@@ -515,15 +437,23 @@ label {
     overflow: hidden;
 
     background-color: #FFFDF8;
+
+    transition: 0.3s;
 }
 
 
-/* Cabeçalho dos cards */
+.card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 20px rgba(54, 32, 55, 0.18);
+}
+
+
+/* Cabeçalho */
 
 .card-header {
-
     background-color: #362037;
-
     color: white;
 
     border-bottom: 3px solid #F4C542;
@@ -534,28 +464,91 @@ label {
 .card-header h2,
 .card-header h3,
 .card-header h4 {
-
     color: #F4C542;
-
 }
 
 
 /* Corpo */
 
 .card-body {
-
     background-color: #FFFDF8;
-
 }
 
 
 /* Rodapé */
 
 .card-footer {
-
     background-color: #F8F0FA;
 
-    border-top: 1px solid #E8D9C8;
+    border-top:
+        1px solid #E8D9C8;
+}
+
+
+/* ==========================================
+   API DE LIVROS
+   ========================================== */
+
+.api-card {
+    height: 100%;
+}
+
+
+/* Capa dos livros */
+
+.card-img-top {
+    width: 100%;
+
+    height: 350px;
+
+    object-fit: contain;
+
+    padding: 15px;
+
+    background-color: #FFF8E7;
+
+    box-shadow: none !important;
+
+    border-radius: 0;
+}
+
+
+/* Sem capa */
+
+.sem-capa {
+    height: 350px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background-color: #FFF8E7;
+
+    color: #8B6A9C;
+
+    font-size: 1.2rem;
+}
+
+
+/* ==========================================
+   INPUT DE PESQUISA
+   ========================================== */
+
+input[type="search"] {
+    border-radius: 8px;
+    border: 1px solid #CBB8D2;
+}
+
+
+input[type="search"]:focus {
+    border-color: #F4C542;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(244, 197, 66, 0.25);
 }
 
 
@@ -564,9 +557,7 @@ label {
    ========================================== */
 
 table {
-
     width: 100%;
-
     background-color: white;
 
     border-radius: 10px;
@@ -576,29 +567,23 @@ table {
 
 
 thead {
-
     background-color: #362037 !important;
-
     color: white;
 }
 
 
 thead th {
-
     color: #F4C542 !important;
-
     font-weight: 600;
 }
 
 
 tbody tr {
-
     transition: 0.2s;
 }
 
 
 tbody tr:hover {
-
     background-color: #FFF4CC;
 }
 
@@ -608,10 +593,10 @@ tbody tr:hover {
    ========================================== */
 
 details {
-
     background-color: #F8F0FA;
 
-    border: 1px solid #D8C5DE;
+    border:
+        1px solid #D8C5DE;
 
     border-radius: 10px;
 
@@ -622,7 +607,6 @@ details {
 
 
 summary {
-
     cursor: pointer;
 
     color: #5A3A68;
@@ -634,7 +618,6 @@ summary {
 
 
 summary:hover {
-
     color: #F4A900;
 }
 
@@ -644,13 +627,11 @@ summary:hover {
    ========================================== */
 
 li {
-
     margin: 8px;
 }
 
 
 li::marker {
-
     color: #F4C542;
 }
 
@@ -660,7 +641,6 @@ li::marker {
    ========================================== */
 
 hr {
-
     border: 0;
 
     height: 2px;
@@ -678,20 +658,15 @@ hr {
    ========================================== */
 
 .alert {
-
     border-radius: 10px;
-
 }
 
 
 /* Sucesso */
 
 .alert-success {
-
     background-color: #E8F3DF;
-
     border-color: #B8D99A;
-
     color: #365226;
 }
 
@@ -699,11 +674,8 @@ hr {
 /* Erro */
 
 .alert-danger {
-
     background-color: #F8E0E7;
-
     border-color: #D99AAC;
-
     color: #68263B;
 }
 
@@ -711,11 +683,8 @@ hr {
 /* Informação */
 
 .alert-info {
-
     background-color: #E3F3F8;
-
     border-color: #A8D8EA;
-
     color: #28596A;
 }
 
@@ -723,11 +692,8 @@ hr {
 /* Aviso */
 
 .alert-warning {
-
     background-color: #FFF4CC;
-
     border-color: #F4C542;
-
     color: #68520B;
 }
 
@@ -737,9 +703,16 @@ hr {
    ========================================== */
 
 .badge {
-
     background-color: #5A3A68 !important;
+}
 
+
+/* ==========================================
+   TEXTOS DESTACADOS
+   ========================================== */
+
+strong {
+    color: #5A3A68;
 }
 
 
@@ -748,7 +721,6 @@ hr {
    ========================================== */
 
 footer {
-
     background-color: #362037 !important;
 
     color: white;
@@ -759,7 +731,8 @@ footer {
 
     text-align: center;
 
-    border-top: 4px solid #F4C542;
+    border-top:
+        4px solid #F4C542;
 
     box-shadow:
         0 -4px 12px rgba(54, 32, 55, 0.15);
@@ -767,16 +740,12 @@ footer {
 
 
 footer p {
-
     color: #F4C542;
-
 }
 
 
 footer small {
-
     color: #FFF8E7;
-
 }
 
 
@@ -785,9 +754,7 @@ footer small {
    ========================================== */
 
 ::selection {
-
     background-color: #F4C542;
-
     color: #362037;
 }
 
@@ -797,117 +764,7 @@ footer small {
    ========================================== */
 
 .btn-block {
-
     width: 100%;
-}
-
-
-/* ==========================================
-   ÁREA DA API
-   ========================================== */
-
-.api-card {
-
-    transition: 0.3s;
-
-}
-
-
-.api-card:hover {
-
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 8px 20px rgba(54, 32, 55, 0.18);
-}
-
-
-/* ==========================================
-   CAPAS DOS LIVROS
-   ========================================== */
-
-.card-img-top {
-
-    max-height: 350px;
-
-    object-fit: contain;
-
-    padding: 15px;
-
-    background-color: #FFF8E7;
-}
-
-
-/* ==========================================
-   BOTÃO DE MAIS INFORMAÇÕES
-   ========================================== */
-
-.btn-info {
-
-    background-color: #8B6A9C;
-
-    border-color: #8B6A9C;
-
-    color: white;
-}
-
-
-.btn-info:hover {
-
-    background-color: #5A3A68;
-
-    border-color: #5A3A68;
-
-    color: white;
-}
-
-
-/* ==========================================
-   INPUT DE PESQUISA
-   ========================================== */
-
-input[type="search"] {
-
-    border-radius: 8px;
-
-    border: 1px solid #CBB8D2;
-}
-
-
-input[type="search"]:focus {
-
-    border-color: #F4C542;
-
-    box-shadow:
-        0 0 0 0.2rem rgba(244, 197, 66, 0.25);
-}
-
-
-/* ==========================================
-   BOTÕES DE AÇÃO
-   ========================================== */
-
-.btn {
-
-    border-radius: 8px;
-
-    transition: 0.3s;
-}
-
-
-.btn:hover {
-
-    transform: translateY(-1px);
-}
-
-
-/* ==========================================
-   TEXTOS DESTACADOS
-   ========================================== */
-
-strong {
-
-    color: #5A3A68;
 }
 
 
@@ -918,48 +775,34 @@ strong {
 @media (max-width: 768px) {
 
     main {
-
         width: 95%;
-
         padding: 1rem;
-
         margin: 1rem auto;
-
     }
 
 
     header {
-
         padding: 0.7rem;
-
     }
 
 
     header img {
-
         width: 220px;
-
     }
 
 
     h1 {
-
         font-size: 1.8rem;
-
     }
 
 
     h2 {
-
         font-size: 1.5rem;
-
     }
 
 
     table {
-
         font-size: 0.9rem;
-
     }
 
 }
@@ -972,32 +815,28 @@ strong {
 @media (max-width: 576px) {
 
     main {
-
         width: 98%;
-
         padding: 0.8rem;
-
     }
 
 
     .card {
-
         margin-bottom: 15px;
-
     }
 
 
     .btn {
-
         margin-bottom: 5px;
-
     }
 
 
     header img {
-
         width: 190px;
+    }
 
+
+    .card-img-top {
+        height: 300px;
     }
 
 }

@@ -4,71 +4,124 @@
 
 <div class="container mt-4">
 
+    <!-- TÍTULO -->
+
     <h2>Acervo da Biblioteca</h2>
 
-    <p>Gerencie os livros da Biblioteca da Flor Dourada.</p>
+    <p>
+        Gerencie os livros da Biblioteca da Flor Dourada.
+    </p>
 
-    <br>
+
+    <!-- ==========================================
+         CADASTRAR LIVRO
+         ========================================== -->
 
     <details>
 
-        <summary>[ Cadastrar Novo Livro ]</summary>
+        <summary>
+            [ Cadastrar Novo Livro ]
+        </summary>
 
-        <div class="col-md-4 mt-3">
 
-            <form action="{{ url_for('biblioteca') }}" method="POST">
+        <div class="col-md-5 mt-3">
+
+            <form
+                action="{{ url_for('biblioteca') }}"
+                method="POST"
+            >
+
+
+                <!-- TÍTULO -->
+
+                <label for="titulo">
+                    Título do Livro
+                </label>
 
                 <input
                     type="text"
+                    id="titulo"
                     name="titulo"
-                    placeholder="Título do livro"
+                    placeholder="Digite o título do livro"
                     class="form-control"
                     required
                 >
 
                 <br>
+
+
+                <!-- AUTOR -->
+
+                <label for="autor">
+                    Autor
+                </label>
 
                 <input
                     type="text"
+                    id="autor"
                     name="autor"
-                    placeholder="Nome do autor"
+                    placeholder="Digite o nome do autor"
                     class="form-control"
                     required
                 >
 
                 <br>
+
+
+                <!-- ANO -->
+
+                <label for="ano">
+                    Ano de Publicação
+                </label>
 
                 <input
                     type="number"
+                    id="ano"
                     name="ano"
-                    placeholder="Ano de publicação"
+                    placeholder="Exemplo: 2026"
                     class="form-control"
+                    min="0"
                     required
                 >
 
                 <br>
+
+
+                <!-- CATEGORIA -->
+
+                <label for="categoria">
+                    Categoria
+                </label>
 
                 <input
                     type="text"
+                    id="categoria"
                     name="categoria"
-                    placeholder="Categoria"
+                    placeholder="Digite a categoria"
                     class="form-control"
                     required
                 >
 
                 <br>
 
-                <input
+
+                <!-- BOTÕES -->
+
+                <button
                     type="submit"
-                    value="Cadastrar"
                     class="btn btn-success"
                 >
+                    ➕ Cadastrar
+                </button>
 
-                <input
+
+                <button
                     type="reset"
-                    value="Limpar"
                     class="btn btn-danger"
                 >
+                    🗑️ Limpar
+                </button>
+
 
             </form>
 
@@ -76,71 +129,154 @@
 
     </details>
 
+
     <hr>
 
-    <h3>Livros Cadastrados</h3>
 
-    <table class="table table-bordered table-hover">
+    <!-- ==========================================
+         LISTA DE LIVROS
+         ========================================== -->
 
-        <thead>
+    <h3>
+        📚 Livros Cadastrados
+    </h3>
 
-            <tr>
 
-                <th>ID</th>
-                <th>Título</th>
-                <th>Autor</th>
-                <th>Ano</th>
-                <th>Categoria</th>
-                <th colspan="2" style="text-align: center;">
-                    Ações
-                </th>
+    {% if livros %}
 
-            </tr>
+    <div class="table-responsive">
 
-        </thead>
+        <table class="table table-bordered table-hover">
 
-        <tbody>
+            <thead>
 
-            {% for livro in livros %}
+                <tr>
 
-            <tr>
+                    <th>ID</th>
 
-                <td>{{ livro.id }}</td>
-                <td>{{ livro.titulo }}</td>
-                <td>{{ livro.autor }}</td>
-                <td>{{ livro.ano }}</td>
-                <td>{{ livro.categoria }}</td>
+                    <th>Título</th>
 
-                <td>
+                    <th>Autor</th>
 
-                    <a
-                        href="{{ url_for('editar_livro', id=livro.id) }}"
-                        class="btn btn-warning"
+                    <th>Ano</th>
+
+                    <th>Categoria</th>
+
+                    <th
+                        colspan="2"
+                        class="text-center"
                     >
-                        Editar
-                    </a>
+                        Ações
+                    </th>
 
-                </td>
+                </tr>
 
-                <td style="text-align: center;">
+            </thead>
 
-                    <a
-                        href="{{ url_for('biblioteca', id=livro.id) }}"
-                        class="btn btn-danger"
-                        onclick="return confirm('Deseja mesmo excluir este livro?')"
-                    >
-                        Excluir
-                    </a>
 
-                </td>
+            <tbody>
 
-            </tr>
 
-            {% endfor %}
+                {% for livro in livros %}
 
-        </tbody>
+                <tr>
 
-    </table>
+                    <!-- ID -->
+
+                    <td>
+                        {{ livro.id }}
+                    </td>
+
+
+                    <!-- TÍTULO -->
+
+                    <td>
+                        {{ livro.titulo }}
+                    </td>
+
+
+                    <!-- AUTOR -->
+
+                    <td>
+                        {{ livro.autor }}
+                    </td>
+
+
+                    <!-- ANO -->
+
+                    <td>
+                        {{ livro.ano }}
+                    </td>
+
+
+                    <!-- CATEGORIA -->
+
+                    <td>
+                        {{ livro.categoria }}
+                    </td>
+
+
+                    <!-- EDITAR -->
+
+                    <td class="text-center">
+
+                        <a
+                            href="{{ url_for('editar_livro', id=livro.id) }}"
+                            class="btn btn-warning"
+                        >
+                            ✏️ Editar
+                        </a>
+
+                    </td>
+
+
+                    <!-- EXCLUIR -->
+
+                    <td class="text-center">
+
+                        <a
+                            href="{{ url_for('biblioteca', id=livro.id) }}"
+                            class="btn btn-danger"
+                            onclick="return confirm('Deseja mesmo excluir este livro?')"
+                        >
+                            🗑️ Excluir
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+                {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- ==========================================
+         NENHUM LIVRO
+         ========================================== -->
+
+    <div class="alert alert-warning">
+
+        <strong>
+            Nenhum livro cadastrado!
+        </strong>
+
+        Cadastre um novo livro utilizando o formulário acima.
+
+    </div>
+
+
+    {% endif %}
+
 
 </div>
 

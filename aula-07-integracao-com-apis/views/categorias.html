@@ -2,84 +2,168 @@
 
 {% block content %}
 
-<main class="container mt-4">
+<div class="container mt-4">
 
-    <h1> Categorias da Biblioteca</h1>
+    <!-- TÍTULO -->
 
-    <hr>
+    <h1>
+        📚 Categorias da Biblioteca
+    </h1>
 
-    <h2>Categoria em destaque:</h2>
-
-    {% for categoria in listaCategorias %}
-
-        {% if loop.first %}
-
-            <details>
-
-                <summary>{{ categoria }}</summary>
-
-                <p>
-                    Explore livros da categoria
-                    <strong>{{ categoria }}</strong>
-                    na Biblioteca da Flor Dourada.
-                </p>
-
-            </details>
-
-        {% endif %}
-
-    {% endfor %}
-
+    <p>
+        Explore e gerencie as categorias disponíveis na
+        Biblioteca da Flor Dourada.
+    </p>
 
     <hr>
 
-    <h2>Lista de Categorias</h2>
 
-    <ol>
+    <!-- ==========================================
+         CATEGORIA EM DESTAQUE
+         ========================================== -->
+
+    <h2>
+        🌸 Categoria em destaque
+    </h2>
+
+
+    {% if listaCategorias %}
 
         {% for categoria in listaCategorias %}
 
-            <li>
-                {{ categoria }}
-            </li>
+            {% if loop.first %}
+
+                <details>
+
+                    <summary>
+                        {{ categoria }}
+                    </summary>
+
+                    <p>
+                        Explore livros da categoria
+                        <strong>{{ categoria }}</strong>
+                        na Biblioteca da Flor Dourada.
+                    </p>
+
+                </details>
+
+            {% endif %}
 
         {% endfor %}
 
-    </ol>
+    {% else %}
+
+        <div class="alert alert-warning">
+
+            Nenhuma categoria disponível.
+
+        </div>
+
+    {% endif %}
 
 
     <hr>
 
-    <h3>Adicionar nova categoria</h3>
 
-    <form
-        action="{{ url_for('categorias') }}"
-        method="POST"
-    >
+    <!-- ==========================================
+         LISTA DE CATEGORIAS
+         ========================================== -->
 
-        <label for="novaCategoria">
-            Nome da Categoria:
-        </label>
+    <h2>
+        📖 Lista de Categorias
+    </h2>
 
-        <input
-            type="text"
-            id="novaCategoria"
-            name="novaCategoria"
-            placeholder="Ex.: Fantasia"
-            class="form-control"
-            required
+
+    {% if listaCategorias %}
+
+        <ol>
+
+            {% for categoria in listaCategorias %}
+
+                <li>
+                    {{ categoria }}
+                </li>
+
+            {% endfor %}
+
+        </ol>
+
+    {% else %}
+
+        <div class="alert alert-warning">
+
+            Nenhuma categoria foi cadastrada.
+
+        </div>
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <!-- ==========================================
+         ADICIONAR CATEGORIA
+         ========================================== -->
+
+    <h3>
+        ➕ Adicionar nova categoria
+    </h3>
+
+
+    <div class="col-md-6">
+
+        <form
+            action="{{ url_for('categorias') }}"
+            method="POST"
         >
 
-        <br>
+            <div class="mb-3">
 
-        <input
-            type="submit"
-            value="Cadastrar"
-            class="btn btn-success"
-        >
+                <label for="novaCategoria">
 
-    </form>
+                    Nome da Categoria
 
-</main>
+                </label>
+
+
+                <input
+                    type="text"
+                    id="novaCategoria"
+                    name="novaCategoria"
+                    placeholder="Ex.: Fantasia"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-success"
+            >
+
+                ➕ Cadastrar
+
+            </button>
+
+
+            <button
+                type="reset"
+                class="btn btn-danger"
+            >
+
+                🗑️ Limpar
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+</div>
 
 {% endblock content %}

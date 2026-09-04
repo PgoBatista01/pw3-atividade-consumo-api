@@ -2,11 +2,15 @@
 
 {% block content %}
 
-<main class="container mt-5">
+<div class="container mt-5 mb-5">
+
+    <!-- APRESENTAÇÃO -->
 
     <div class="text-center">
 
-        <h1> Bem-vindos à Biblioteca da Flor Dourada!</h1>
+        <h1>
+            🌸 Bem-vindos à Biblioteca da Flor Dourada!
+        </h1>
 
         <h3>
             Um lugar para descobrir, conhecer e viajar através dos livros.
@@ -19,82 +23,37 @@
             livros de diferentes gêneros e autores.
         </p>
 
-        <br>
-
-        <div class="row justify-content-center">
-
-            <div class="col-md-4">
-
-                <div class="card">
-
-                    <div class="card-body">
-
-                        <h4>Nosso Acervo</h4>
-
-                        <p>
-                            Confira os livros disponíveis na biblioteca.
-                        </p>
-
-                        <a
-                            href="{{ url_for('biblioteca') }}"
-                            class="btn btn-warning"
-                        >
-                            Ver Biblioteca
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
+    </div>
 
 
-            <div class="col-md-4">
+    <!-- CARDS -->
 
-                <div class="card">
-
-                    <div class="card-body">
-
-                        <h4>Categorias</h4>
-
-                        <p>
-                            Encontre histórias de diferentes gêneros.
-                        </p>
-
-                        <a
-                            href="{{ url_for('categorias') }}"
-                            class="btn btn-warning"
-                        >
-                            Ver Categorias
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
+    <div class="row justify-content-center mt-4">
 
 
-            <div class="col-md-4">
+        <!-- BIBLIOTECA -->
 
-                <div class="card">
+        <div class="col-md-4 mb-3">
 
-                    <div class="card-body">
+            <div class="card h-100">
 
-                        <h4>Descobrir Livros</h4>
+                <div class="card-body text-center">
 
-                        <p>
-                            Explore livros disponíveis através da API.
-                        </p>
+                    <h4>
+                        📚 Nosso Acervo
+                    </h4>
 
-                        <a
-                            href="{{ url_for('apilivros') }}"
-                            class="btn btn-dark"
-                        >
-                            Explorar API
-                        </a>
+                    <p>
+                        Confira os livros disponíveis na biblioteca
+                        e gerencie nosso acervo.
+                    </p>
 
-                    </div>
+                    <a
+                        href="{{ url_for('biblioteca') }}"
+                        class="btn btn-warning"
+                    >
+                        Ver Biblioteca
+                    </a>
 
                 </div>
 
@@ -102,8 +61,95 @@
 
         </div>
 
+
+        <!-- CATEGORIAS -->
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body text-center">
+
+                    <h4>
+                        🗂️ Categorias
+                    </h4>
+
+                    <p>
+                        Encontre histórias de diferentes gêneros
+                        e descubra novas categorias.
+                    </p>
+
+                    <a
+                        href="{{ url_for('categorias') }}"
+                        class="btn btn-warning"
+                    >
+                        Ver Categorias
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- API -->
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100">
+
+                <div class="card-body text-center">
+
+                    <h4>
+                        📖 Descobrir Livros
+                    </h4>
+
+                    <p>
+                        Explore diversos livros disponíveis através
+                        da nossa API.
+                    </p>
+
+                    <a
+                        href="{{ url_for('apilivros') }}"
+                        class="btn btn-dark"
+                    >
+                        Explorar API
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
     </div>
 
-</main>
+
+    <!-- ÁREA DE DESTAQUE -->
+
+    <div class="text-center mt-5">
+
+        <h3>
+            Encontre sua próxima história 🌸
+        </h3>
+
+        <p>
+            A Biblioteca da Flor Dourada reúne diferentes livros
+            para você explorar e conhecer.
+        </p>
+
+        <a
+            href="{{ url_for('cadlivros') }}"
+            class="btn btn-success"
+        >
+            ➕ Cadastrar Livro
+        </a>
+
+    </div>
+
+
+</div>
 
 {% endblock content %}

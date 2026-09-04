@@ -2,21 +2,19 @@
 
 {% block content %}
 
-<div
-    class="container mt-4"
-    style="background-color: #f0f0f0; border-radius: 8px;"
->
+<div class="container mt-4 mb-4">
 
-    <div class="row">
+    <div class="row justify-content-center">
 
-        <div class="col-md-8 m-auto">
+        <div class="col-md-8">
 
             <!-- VOLTAR -->
+
             <a
                 href="{{ url_for('apilivros') }}"
                 class="btn btn-dark mb-3"
             >
-                VOLTAR PARA OS LIVROS
+                ← VOLTAR PARA OS LIVROS
             </a>
 
 
@@ -24,78 +22,107 @@
 
             <div class="card">
 
+
                 <!-- CAPA -->
 
-                {% if livroInfo.formats['image/jpeg'] %}
+                {% if livroInfo.formats.get('image/jpeg') %}
 
                 <img
-                    src="{{ livroInfo.formats['image/jpeg'] }}"
+                    src="{{ livroInfo.formats.get('image/jpeg') }}"
                     class="card-img-top"
                     alt="Capa de {{ livroInfo.title }}"
-                    style="max-height: 450px; object-fit: contain;"
                 >
 
                 {% endif %}
 
 
+                <!-- CORPO DO CARD -->
+
                 <div class="card-body">
+
 
                     <!-- TÍTULO -->
 
-                    <h2>
+                    <h2 class="text-center">
+
                         {{ livroInfo.title }}
+
                     </h2>
+
 
                     <hr>
 
 
-                    <!-- AUTOR -->
+                    <!-- AUTORES -->
 
                     <p>
+
                         <strong>Autor(es):</strong>
 
-                        {% for autor in livroInfo.authors %}
+                        {% if livroInfo.authors %}
 
-                            {{ autor.name }}
+                            {% for autor in livroInfo.authors %}
 
-                            {% if not loop.last %}
-                                ,
-                            {% endif %}
+                                {{ autor.name }}
 
-                        {% endfor %}
+                                {% if not loop.last %}
+                                    ,
+                                {% endif %}
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            Autor não informado.
+
+                        {% endif %}
 
                     </p>
 
 
-                    <!-- IDIOMA -->
+                    <!-- IDIOMAS -->
 
                     <p>
+
                         <strong>Idioma(s):</strong>
 
-                        {% for idioma in livroInfo.languages %}
+                        {% if livroInfo.languages %}
 
-                            {{ idioma }}
+                            {% for idioma in livroInfo.languages %}
 
-                            {% if not loop.last %}
-                                ,
-                            {% endif %}
+                                {{ idioma | upper }}
 
-                        {% endfor %}
+                                {% if not loop.last %}
+                                    ,
+                                {% endif %}
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            Idioma não informado.
+
+                        {% endif %}
 
                     </p>
 
 
-                    <!-- DATA DE COPYRIGHT -->
+                    <!-- COPYRIGHT -->
 
                     {% if livroInfo.copyright is not none %}
 
                     <p>
+
                         <strong>Copyright:</strong>
 
                         {% if livroInfo.copyright %}
+
                             Sim
+
                         {% else %}
+
                             Não
+
                         {% endif %}
 
                     </p>
@@ -106,8 +133,11 @@
                     <!-- DOWNLOADS -->
 
                     <p>
+
                         <strong>Downloads:</strong>
+
                         {{ livroInfo.download_count }}
+
                     </p>
 
 
@@ -115,16 +145,23 @@
 
                     {% if livroInfo.subjects %}
 
-                    <p>
-                        <strong>Assuntos:</strong>
-                    </p>
+                    <hr>
+
+                    <h4>
+
+                        📚 Assuntos
+
+                    </h4>
+
 
                     <ul>
 
                         {% for assunto in livroInfo.subjects %}
 
                         <li>
+
                             {{ assunto }}
+
                         </li>
 
                         {% endfor %}
@@ -137,34 +174,47 @@
                     <hr>
 
 
-                    <!-- BOTÃO PARA LER -->
+                    <!-- BOTÕES DE LEITURA -->
 
-                    {% if livroInfo.formats['text/html'] %}
-
-                    <a
-                        href="{{ livroInfo.formats['text/html'] }}"
-                        class="btn btn-warning"
-                        target="_blank"
-                    >
-                        📖 LER LIVRO
-                    </a>
-
-                    {% endif %}
+                    <div class="d-flex flex-wrap gap-2">
 
 
-                    <!-- TEXTO TXT -->
+                        <!-- HTML -->
 
-                    {% if livroInfo.formats['text/plain'] %}
+                        {% if livroInfo.formats.get('text/html') %}
 
-                    <a
-                        href="{{ livroInfo.formats['text/plain'] }}"
-                        class="btn btn-secondary"
-                        target="_blank"
-                    >
-                        📄 TEXTO TXT
-                    </a>
+                        <a
+                            href="{{ livroInfo.formats.get('text/html') }}"
+                            class="btn btn-warning"
+                            target="_blank"
+                        >
 
-                    {% endif %}
+                            📖 LER LIVRO
+
+                        </a>
+
+                        {% endif %}
+
+
+                        <!-- TXT -->
+
+                        {% if livroInfo.formats.get('text/plain') %}
+
+                        <a
+                            href="{{ livroInfo.formats.get('text/plain') }}"
+                            class="btn btn-secondary"
+                            target="_blank"
+                        >
+
+                            📄 TEXTO TXT
+
+                        </a>
+
+                        {% endif %}
+
+
+                    </div>
+
 
                 </div>
 

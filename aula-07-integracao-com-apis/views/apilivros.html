@@ -2,76 +2,223 @@
 
 {% block content %}
 
-<div class="container" style="background-color: #f0f0f0; border-radius: 8px">
+<div class="container py-4">
+
+    <!-- TÍTULO -->
+    <div class="text-center mb-4">
+
+        <h1>📚 Biblioteca Digital</h1>
+
+        <p>
+            Explore livros disponíveis gratuitamente através da
+            API Gutendex.
+        </p>
+
+    </div>
+
+
+    <!-- MENSAGEM DE ERRO DA API -->
+
+    {% if erro_api %}
+
+        <div class="alert alert-danger">
+
+            <h4>⚠️ Erro ao carregar os livros</h4>
+
+            <p>
+                {{ erro_api }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- LISTA DE LIVROS -->
 
     <div class="row">
 
         {% for livro in listaLivros %}
 
-        <div class="col-md-3 m-auto mt-4">
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
 
-            <div class="card" style="width: 16rem;">
+            <div class="card api-card h-100">
 
-                <!-- CAPA DO LIVRO -->
-                <img 
-                    src="{{ livro.formats['image/jpeg'] }}"
-                    alt="Capa do livro {{ livro.title }}"
-                    class="card-img-top"
-                >
+                <!-- ==========================================
+                     CAPA DO LIVRO
+                     ========================================== -->
 
-                <div class="card-body">
+                {% if livro.formats.get('image/jpeg') %}
+
+                    <img
+                        src="{{ livro.formats.get('image/jpeg') }}"
+                        alt="Capa do livro {{ livro.title }}"
+                        class="card-img-top"
+                    >
+
+                {% else %}
+
+                    <div class="sem-capa">
+
+                        <span style="font-size: 60px;">
+                            📚
+                        </span>
+
+                        <p>
+                            Capa não disponível
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ==========================================
+                     CORPO DO CARD
+                     ========================================== -->
+
+                <div class="card-body d-flex flex-column">
+
 
                     <!-- TÍTULO -->
-                    <h5>{{ livro.title }}</h5>
+
+                    <h5 class="card-title">
+
+                        {{ livro.title }}
+
+                    </h5>
 
 
                     <!-- AUTOR -->
-                    <p>
-                        <strong>Autor:</strong>
 
-                        {% for autor in livro.authors %}
-                            {{ autor.name }}
-                        {% endfor %}
+                    <p>
+
+                        <strong>
+                            Autor:
+                        </strong>
+
+
+                        {% if livro.authors %}
+
+                            {% for autor in livro.authors %}
+
+                                {{ autor.name }}
+
+                                {% if not loop.last %}
+                                    ,
+                                {% endif %}
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            Desconhecido
+
+                        {% endif %}
+
                     </p>
 
 
                     <!-- IDIOMA -->
-                    <p>
-                        <strong>Idioma:</strong>
 
-                        {% for idioma in livro.languages %}
-                            {{ idioma }}
-                        {% endfor %}
+                    <p>
+
+                        <strong>
+                            Idioma:
+                        </strong>
+
+
+                        {% if livro.languages %}
+
+                            {% for idioma in livro.languages %}
+
+                                {{ idioma|upper }}
+
+                                {% if not loop.last %}
+                                    ,
+                                {% endif %}
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            Não informado
+
+                        {% endif %}
+
                     </p>
 
 
-                    <!-- BOTÃO DE MAIS INFORMAÇÕES -->
-                    <a 
-                        href="{{ url_for('livro_info', id=livro.id) }}"
-                        class="btn btn-warning"
-                    >
-                        + Info
-                    </a>
+                    <!-- ESPAÇO FLEXÍVEL -->
+
+                    <div class="mt-auto">
 
 
-                    <!-- BOTÃO PARA LER -->
-                    {% if livro.formats['text/html'] %}
+                        <!-- ==========================================
+                             BOTÃO MAIS INFORMAÇÕES
+                             ========================================== -->
 
-                    <a 
-                        href="{{ livro.formats['text/html'] }}"
-                        class="btn btn-dark"
-                        target="_blank"
-                    >
-                        Ler
-                    </a>
+                        <a
+                            href="{{ url_for('livro_info', id=livro.id) }}"
+                            class="btn btn-warning w-100 mb-2"
+                        >
 
-                    {% endif %}
+                            📖 Mais informações
+
+                        </a>
+
+
+                        <!-- ==========================================
+                             BOTÃO PARA LER
+                             ========================================== -->
+
+                        {% if livro.formats.get('text/html') %}
+
+                            <a
+                                href="{{ livro.formats.get('text/html') }}"
+                                class="btn btn-dark w-100"
+                                target="_blank"
+                            >
+
+                                📚 Ler livro
+
+                            </a>
+
+                        {% endif %}
+
+
+                    </div>
 
                 </div>
 
             </div>
 
         </div>
+
+        {% else %}
+
+
+        <!-- ==========================================
+             NENHUM LIVRO ENCONTRADO
+             ========================================== -->
+
+        <div class="col-12 text-center">
+
+            <div class="alert alert-warning">
+
+                <h4>
+                    📚 Nenhum livro encontrado
+                </h4>
+
+                <p>
+                    Não foi possível carregar livros da API.
+                    Tente novamente mais tarde.
+                </p>
+
+            </div>
+
+        </div>
+
 
         {% endfor %}
 

@@ -2,13 +2,19 @@
 
 {% block content %}
 
-<main class="container mt-4">
+<div class="container mt-4 mb-5">
+
+    <!-- TÍTULO DA PÁGINA -->
 
     <div class="text-center">
 
-        <h1>Biblioteca da Flor Dourada</h1>
+        <h1>
+            📚 Biblioteca da Flor Dourada
+        </h1>
 
-        <h2>Livro em destaque</h2>
+        <h2>
+            Livro em destaque
+        </h2>
 
         <p>
             Conheça um dos livros em destaque da nossa biblioteca.
@@ -19,31 +25,48 @@
     <hr>
 
 
-    <!-- LIVRO EM DESTAQUE -->
+    <!-- ==========================================
+         LIVRO EM DESTAQUE
+         ========================================== -->
 
     <div class="card mx-auto" style="max-width: 600px;">
 
         <div class="card-body">
 
-            <h3 class="card-title">
+            <h3 class="card-title text-center">
+
                 {{ titulo }}
+
             </h3>
+
+            <hr>
 
             <ul>
 
                 <li>
+
                     <strong>Autor:</strong>
+
                     {{ autor }}
+
                 </li>
 
+
                 <li>
+
                     <strong>Ano de publicação:</strong>
+
                     {{ ano }}
+
                 </li>
 
+
                 <li>
+
                     <strong>Idade da obra:</strong>
+
                     {{ 2026 - ano }} anos
+
                 </li>
 
             </ul>
@@ -56,45 +79,70 @@
     <hr>
 
 
-    <!-- AUTORES -->
+    <!-- ==========================================
+         AUTORES EM DESTAQUE
+         ========================================== -->
 
-    <h3>Autores em destaque</h3>
+    <div class="row justify-content-center">
 
-    <ol>
+        <div class="col-md-6">
 
-        {% for autor in autores %}
+            <h3 class="text-center">
 
-        <li>
-            {{ autor }}
-        </li>
+                ✍️ Autores em destaque
 
-        {% endfor %}
+            </h3>
 
-    </ol>
+
+            <ol>
+
+                {% for autor in autores %}
+
+                <li>
+
+                    {{ autor }}
+
+                </li>
+
+                {% endfor %}
+
+            </ol>
+
+        </div>
+
+    </div>
 
 
     <hr>
 
 
-    <!-- LINK PARA API -->
+    <!-- ==========================================
+         LINK PARA API
+         ========================================== -->
 
     <div class="text-center">
 
-        <h3> Quer descobrir mais livros?</h3>
+        <h3>
+            🌸 Quer descobrir mais livros?
+        </h3>
 
         <p>
-            Explore milhares de livros disponíveis na API Gutendex.
+            Explore diversos livros disponíveis na API Gutendex.
         </p>
+
 
         <a
             href="{{ url_for('apilivros') }}"
             class="btn btn-warning"
         >
-            Explorar livros
+
+            📖 Explorar livros
+
         </a>
 
     </div>
 
-</main>
+
+</div>
 
 {% endblock content %}

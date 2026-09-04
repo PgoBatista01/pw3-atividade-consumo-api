@@ -2,115 +2,163 @@
 
 {% block content %}
 
-<div class="col-md-6 m-auto">
+<div class="container mt-4 mb-4">
 
-    <h3 style="text-align: center;">
-        Editar Livro
-    </h3>
+    <div class="row justify-content-center">
 
-    <hr>
+        <div class="col-md-8 col-lg-6">
 
-    <form
-        action="{{ url_for('editar_livro', id=livro.id) }}"
-        method="post"
-    >
+            <div class="card">
 
-        <!-- TÍTULO -->
+                <!-- CABEÇALHO -->
 
-        <label for="titulo">
-            Título
-        </label>
+                <div class="card-header text-center">
 
-        <input
-            type="text"
-            name="titulo"
-            id="titulo"
-            class="form-control"
-            value="{{ livro.titulo }}"
-            required
-        >
+                    <h3>
+                        ✏️ Editar Livro
+                    </h3>
 
-        <br>
+                    <p>
+                        Altere as informações do livro selecionado.
+                    </p>
+
+                </div>
 
 
-        <!-- AUTOR -->
+                <!-- CORPO -->
 
-        <label for="autor">
-            Autor
-        </label>
-
-        <input
-            type="text"
-            name="autor"
-            id="autor"
-            class="form-control"
-            value="{{ livro.autor }}"
-            required
-        >
-
-        <br>
+                <div class="card-body">
 
 
-        <!-- ANO -->
-
-        <label for="ano">
-            Ano de publicação
-        </label>
-
-        <input
-            type="number"
-            name="ano"
-            id="ano"
-            class="form-control"
-            value="{{ livro.ano }}"
-            required
-        >
-
-        <br>
+                    <form
+                        action="{{ url_for('editar_livro', id=livro.id) }}"
+                        method="POST"
+                    >
 
 
-        <!-- CATEGORIA -->
+                        <!-- TÍTULO -->
 
-        <label for="categoria">
-            Categoria
-        </label>
+                        <div class="mb-3">
 
-        <input
-            type="text"
-            name="categoria"
-            id="categoria"
-            class="form-control"
-            value="{{ livro.categoria }}"
-            required
-        >
+                            <label for="titulo">
+                                Título
+                            </label>
 
-        <br>
+                            <input
+                                type="text"
+                                name="titulo"
+                                id="titulo"
+                                class="form-control"
+                                value="{{ livro.titulo }}"
+                                required
+                            >
+
+                        </div>
 
 
-        <!-- BOTÕES -->
+                        <!-- AUTOR -->
 
-        <button
-            type="submit"
-            class="btn btn-warning"
-        >
-            Alterar
-        </button>
+                        <div class="mb-3">
 
-        <button
-            type="reset"
-            class="btn btn-danger"
-        >
-            Limpar
-        </button>
+                            <label for="autor">
+                                Autor
+                            </label>
 
-        <a
-            href="{{ url_for('biblioteca') }}"
-            class="btn btn-secondary"
-        >
-            Voltar
-        </a>
+                            <input
+                                type="text"
+                                name="autor"
+                                id="autor"
+                                class="form-control"
+                                value="{{ livro.autor }}"
+                                required
+                            >
 
-    </form>
+                        </div>
+
+
+                        <!-- ANO -->
+
+                        <div class="mb-3">
+
+                            <label for="ano">
+                                Ano de publicação
+                            </label>
+
+                            <input
+                                type="number"
+                                name="ano"
+                                id="ano"
+                                class="form-control"
+                                value="{{ livro.ano }}"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- CATEGORIA -->
+
+                        <div class="mb-3">
+
+                            <label for="categoria">
+                                Categoria
+                            </label>
+
+                            <input
+                                type="text"
+                                name="categoria"
+                                id="categoria"
+                                class="form-control"
+                                value="{{ livro.categoria }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <!-- BOTÕES -->
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-warning"
+                            >
+                                💾 Salvar Alterações
+                            </button>
+
+
+                            <button
+                                type="reset"
+                                class="btn btn-danger"
+                            >
+                                Limpar
+                            </button>
+
+
+                            <a
+                                href="{{ url_for('biblioteca') }}"
+                                class="btn btn-secondary"
+                            >
+                                ← Voltar
+                            </a>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

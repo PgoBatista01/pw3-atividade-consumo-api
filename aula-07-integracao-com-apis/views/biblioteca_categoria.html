@@ -4,44 +4,65 @@
 
 <div class="container mt-4">
 
+    <!-- TÍTULO -->
+
     <h2>Gerenciamento de Categorias</h2>
 
-    <p>Cadastre e visualize as categorias disponíveis na Biblioteca da Flor Dourada.</p>
+    <p>
+        Cadastre e visualize as categorias disponíveis
+        na Biblioteca da Flor Dourada.
+    </p>
 
-    <br>
+
+    <!-- FORMULÁRIO -->
 
     <details>
 
-        <summary>[ Cadastrar Nova Categoria ]</summary>
+        <summary>
+            [ Cadastrar Nova Categoria ]
+        </summary>
 
-        <div class="col-md-4 mt-3">
+
+        <div class="col-md-5 mt-3">
 
             <form
                 action="{{ url_for('biblioteca_categoria') }}"
-                method="post"
+                method="POST"
             >
+
+                <label for="nome">
+                    Nome da Categoria
+                </label>
+
 
                 <input
                     type="text"
+                    id="nome"
                     name="nome"
-                    placeholder="Nome da categoria"
+                    placeholder="Digite o nome da categoria"
                     class="form-control"
                     required
                 >
 
+
                 <br>
 
-                <input
+
+                <button
                     type="submit"
-                    value="Cadastrar"
                     class="btn btn-success"
                 >
+                    ➕ Cadastrar
+                </button>
 
-                <input
+
+                <button
                     type="reset"
-                    value="Limpar"
                     class="btn btn-danger"
                 >
+                    🗑️ Limpar
+                </button>
+
 
             </form>
 
@@ -49,35 +70,93 @@
 
     </details>
 
+
     <hr>
 
-    <h3>Categorias Cadastradas</h3>
 
-    <table class="table table-bordered table-hover">
+    <!-- LISTA DE CATEGORIAS -->
 
-        <thead>
+    <h3>
+        📚 Categorias Cadastradas
+    </h3>
 
-            <tr>
-                <th>ID</th>
-                <th>Nome da Categoria</th>
-            </tr>
 
-        </thead>
+    {% if categorias %}
 
-        <tbody>
 
-            {% for categoria in categorias %}
+        <div class="table-responsive">
 
-            <tr>
-                <td>{{ categoria.id }}</td>
-                <td>{{ categoria.nome }}</td>
-            </tr>
+            <table class="table table-bordered table-hover">
 
-            {% endfor %}
+                <thead>
 
-        </tbody>
+                    <tr>
 
-    </table>
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Nome da Categoria
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for categoria in categorias %}
+
+
+                    <tr>
+
+                        <td>
+
+                            {{ categoria.id }}
+
+                        </td>
+
+
+                        <td>
+
+                            {{ categoria.nome }}
+
+                        </td>
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- NENHUMA CATEGORIA -->
+
+        <div class="alert alert-warning">
+
+            <strong>
+                Nenhuma categoria cadastrada!
+            </strong>
+
+            Cadastre uma nova categoria utilizando o formulário acima.
+
+        </div>
+
+
+    {% endif %}
+
 
 </div>
 

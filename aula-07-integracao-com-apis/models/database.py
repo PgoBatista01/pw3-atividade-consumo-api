@@ -1,43 +1,89 @@
-# Importando o Flask-SQLAlchemy
+# ==========================================
+# IMPORTANDO O FLASK-SQLALCHEMY
+# ==========================================
+
 from flask_sqlalchemy import SQLAlchemy
 
-# Carregando o SQLAlchemy em uma variável
-db = SQLAlchemy()
-class Livro(db.Model):
+# ==========================================
+# INSTÂNCIA DO SQLALCHEMY
+# ==========================================
 
+db = SQLAlchemy()
+
+# ==========================================
+# TABELA DE LIVROS
+# ==========================================
+
+class Livro(db.Model):
     # Nome da tabela no banco
     __tablename__ = 'livros'
 
-    # Definindo os atributos
-    id = db.Column(db.Integer, primary_key=True)
+    # ==========================================
+    # CAMPOS
+    # ==========================================
 
-    titulo = db.Column(db.String(150), nullable=False)
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
 
-    autor = db.Column(db.String(150), nullable=False)
+    titulo = db.Column(
+        db.String(150),
+        nullable=False
+    )
 
-    ano = db.Column(db.Integer)
+    autor = db.Column(
+        db.String(150),
+        nullable=False
+    )
 
-    categoria = db.Column(db.String(150))
+    ano = db.Column(
+        db.Integer
+    )
 
-    # Método construtor
-    def __init__(self, titulo, autor, ano, categoria):
+    categoria = db.Column(
+        db.String(150)
+    )
+
+    # ==========================================
+    # CONSTRUTOR
+    # ==========================================
+
+    def __init__(
+        self,
+        titulo,
+        autor,
+        ano=None,
+        categoria=None
+    ):
         self.titulo = titulo
         self.autor = autor
         self.ano = ano
         self.categoria = categoria
 
+    # ==========================================
+    # REPRESENTAÇÃO DO LIVRO
+    # ==========================================
+
+    def __repr__(self):
+        return f'<Livro {self.titulo}>'
 
 # ==========================================
 # TABELA DE CATEGORIAS
 # ==========================================
 
 class Categoria(db.Model):
-
     # Nome da tabela
     __tablename__ = 'categorias'
 
-    # Definindo os atributos
-    id = db.Column(db.Integer, primary_key=True)
+    # ==========================================
+    # CAMPOS
+    # ==========================================
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
 
     nome = db.Column(
         db.String(150),
@@ -45,18 +91,34 @@ class Categoria(db.Model):
         unique=True
     )
 
-    # Método construtor
-    def __init__(self, nome):
+    # ==========================================
+    # CONSTRUTOR
+    # ==========================================
+
+    def __init__(
+        self,
+        nome
+    ):
         self.nome = nome
 
+    # ==========================================
+    # REPRESENTAÇÃO DA CATEGORIA
+    # ==========================================
+
+    def __repr__(self):
+        return f'<Categoria {self.nome}>'
 
 # ==========================================
 # TABELA DE USUÁRIOS
 # ==========================================
 
 class Usuario(db.Model):
-
+    # Nome da tabela
     __tablename__ = 'usuarios'
+
+    # ==========================================
+    # CAMPOS
+    # ==========================================
 
     id = db.Column(
         db.Integer,
@@ -74,6 +136,21 @@ class Usuario(db.Model):
         nullable=False
     )
 
-    def __init__(self, email, senha):
+    # ==========================================
+    # CONSTRUTOR
+    # ==========================================
+
+    def __init__(
+        self,
+        email,
+        senha
+    ):
         self.email = email
         self.senha = senha
+
+    # ==========================================
+    # REPRESENTAÇÃO DO USUÁRIO
+    # ==========================================
+
+    def __repr__(self):
+        return f'<Usuario {self.email}>'

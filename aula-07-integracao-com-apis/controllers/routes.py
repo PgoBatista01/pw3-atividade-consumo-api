@@ -1,16 +1,39 @@
-from flask import render_template, request, redirect, url_for, flash, session
+# ==========================================
+# IMPORTAÇÕES
+# ==========================================
+
+from flask import (
+    render_template,
+    request,
+    redirect,
+    url_for,
+    flash,
+    session
+)
+
 from markupsafe import Markup
 
-from models.database import Livro, Categoria, Usuario, db
+from models.database import (
+    Livro,
+    Categoria,
+    Usuario,
+    db
+)
 
-from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
 
 import urllib.request
+import urllib.parse
+import urllib.error
 import json
-
+# ==========================================
+# INICIALIZAR ROTAS
+# ==========================================
 
 def init_app(app):
-
     # ==========================================
     # LISTAS TEMPORÁRIAS
     # ==========================================
@@ -32,15 +55,15 @@ def init_app(app):
         }
     ]
 
-
     # ==========================================
     # PÁGINA INICIAL
     # ==========================================
 
     @app.route('/')
     def home():
-        return render_template('index.html')
-
+        return render_template(
+            'index.html'
+        )
 
     # ==========================================
     # LIVROS
@@ -50,7 +73,9 @@ def init_app(app):
     def livros():
 
         titulo = "Dom Casmurro"
+
         autor = "Machado de Assis"
+
         ano = 1899
 
         autores = [
@@ -69,96 +94,204 @@ def init_app(app):
             autores=autores
         )
 
-
     # ==========================================
     # CATEGORIAS
     # ==========================================
 
-    @app.route('/categorias', methods=['GET', 'POST'])
+    @app.route(
+        '/categorias',
+        methods=['GET', 'POST']
+    )
     def categorias():
 
         if request.method == 'POST':
 
-            nova_categoria = request.form.get('novaCategoria')
+            nova_categoria = request.form.get(
+                'novaCategoria'
+            )
 
             if nova_categoria:
-                listaCategorias.append(nova_categoria)
+
+                listaCategorias.append(
+                    nova_categoria
+                )
+
+                flash(
+                    'Categoria adicionada com sucesso!',
+                    'success'
+                )
+
+            return redirect(
+                url_for('categorias')
+            )
 
         return render_template(
             'categorias.html',
             listaCategorias=listaCategorias
         )
 
-
     # ==========================================
     # CADASTRAR LIVROS
     # ==========================================
 
-    @app.route('/cadlivros', methods=['GET', 'POST'])
+    @app.route(
+        '/cadlivros',
+        methods=['GET', 'POST']
+    )
     def cadlivros():
 
         if request.method == 'POST':
 
             novo_livro = {
-                'titulo': request.form.get('titulo'),
-                'autor': request.form.get('autor'),
-                'ano': request.form.get('ano'),
-                'categoria': request.form.get('categoria')
+
+                'titulo': request.form.get(
+                    'titulo'
+                ),
+
+                'autor': request.form.get(
+                    'autor'
+                ),
+
+                'ano': request.form.get(
+                    'ano'
+                ),
+
+                'categoria': request.form.get(
+                    'categoria'
+                )
             }
 
-            listaLivros.append(novo_livro)
+            listaLivros.append(
+                novo_livro
+            )
 
-            return redirect(url_for('cadlivros'))
+            flash(
+                'Livro cadastrado com sucesso!',
+                'success'
+            )
+
+            return redirect(
+                url_for('cadlivros')
+            )
 
         return render_template(
             'cadlivros.html',
             listaLivros=listaLivros
         )
 
-
     # ==========================================
     # BIBLIOTECA - CRUD
     # ==========================================
 
-    @app.route('/biblioteca', methods=['GET', 'POST'])
-    @app.route('/biblioteca/delete/<int:id>')
+    @app.route(
+        '/biblioteca',
+        methods=['GET', 'POST']
+    )
+    @app.route(
+        '/biblioteca/delete/<int:id>'
+    )
     def biblioteca(id=None):
 
+        # ==========================================
         # EXCLUIR
+        # ==========================================
+
         if id is not None:
 
-            livro = Livro.query.get(id)
+            livro = db.session.get(
+                Livro,
+                id
+            )
 
             if livro:
 
-                db.session.delete(livro)
+                db.session.delete(
+                    livro
+                )
+
                 db.session.commit()
 
-            return redirect(url_for('biblioteca'))
+                flash(
+                    'Livro excluído com sucesso!',
+                    'success'
+                )
 
+            else:
 
-        # CADASTRAR
-        if request.method == 'POST':
+                flash(
+                    'Livro não encontrado.',
+                    'danger'
+                )
 
-            titulo = request.form.get('titulo')
-            autor = request.form.get('autor')
-            ano = request.form.get('ano')
-            categoria = request.form.get('categoria')
-
-            novo_livro = Livro(
-                titulo,
-                autor,
-                ano,
-                categoria
+            return redirect(
+                url_for('biblioteca')
             )
 
-            db.session.add(novo_livro)
+        # ==========================================
+        # CADASTRAR
+        # ==========================================
+
+        if request.method == 'POST':
+
+            titulo = request.form.get(
+                'titulo'
+            )
+
+            autor = request.form.get(
+                'autor'
+            )
+
+            ano = request.form.get(
+                'ano'
+            )
+
+            categoria = request.form.get(
+                'categoria'
+            )
+
+            # Verificando campos obrigatórios
+
+            if not titulo or not autor:
+
+                flash(
+                    'Preencha o título e o autor.',
+                    'danger'
+                )
+
+                return redirect(
+                    url_for('biblioteca')
+                )
+
+            novo_livro = Livro(
+
+                titulo=titulo,
+
+                autor=autor,
+
+                ano=ano,
+
+                categoria=categoria
+            )
+
+            db.session.add(
+                novo_livro
+            )
+
             db.session.commit()
 
-            return redirect(url_for('biblioteca'))
+            flash(
+                'Livro cadastrado com sucesso!',
+                'success'
+            )
 
+            return redirect(
+                url_for('biblioteca')
+            )
 
+        # ==========================================
         # LISTAR
+        # ==========================================
+
         livros_banco = Livro.query.all()
 
         return render_template(
@@ -166,31 +299,53 @@ def init_app(app):
             livros=livros_banco
         )
 
-
     # ==========================================
     # EDITAR LIVRO
     # ==========================================
 
-    @app.route('/biblioteca/editar/<int:id>', methods=['GET', 'POST'])
+    @app.route(
+        '/biblioteca/editar/<int:id>',
+        methods=['GET', 'POST']
+    )
     def editar_livro(id):
 
-        livro = Livro.query.get(id)
+        livro = db.session.get(
+            Livro,
+            id
+        )
 
         if not livro:
+
             flash(
                 'Livro não encontrado.',
                 'danger'
             )
 
-            return redirect(url_for('biblioteca'))
+            return redirect(
+                url_for('biblioteca')
+            )
 
+        # ==========================================
+        # SALVAR ALTERAÇÕES
+        # ==========================================
 
         if request.method == 'POST':
 
-            livro.titulo = request.form.get('titulo')
-            livro.autor = request.form.get('autor')
-            livro.ano = request.form.get('ano')
-            livro.categoria = request.form.get('categoria')
+            livro.titulo = request.form.get(
+                'titulo'
+            )
+
+            livro.autor = request.form.get(
+                'autor'
+            )
+
+            livro.ano = request.form.get(
+                'ano'
+            )
+
+            livro.categoria = request.form.get(
+                'categoria'
+            )
 
             db.session.commit()
 
@@ -199,27 +354,38 @@ def init_app(app):
                 'success'
             )
 
-            return redirect(url_for('biblioteca'))
+            return redirect(
+                url_for('biblioteca')
+            )
 
+        # ==========================================
+        # EXIBIR PÁGINA DE EDIÇÃO
+        # ==========================================
 
         return render_template(
             'editLivro.html',
             livro=livro
         )
 
-
     # ==========================================
     # CATEGORIAS DO BANCO
     # ==========================================
 
-    @app.route('/biblioteca_categoria', methods=['GET', 'POST'])
+    @app.route(
+        '/biblioteca_categoria',
+        methods=['GET', 'POST']
+    )
     def biblioteca_categoria():
 
         if request.method == 'POST':
 
-            nome = request.form.get('nome')
+            nome = request.form.get(
+                'nome'
+            )
 
             if nome:
+
+                nome = nome.strip()
 
                 categoria_existente = Categoria.query.filter_by(
                     nome=nome
@@ -234,9 +400,14 @@ def init_app(app):
 
                 else:
 
-                    nova_categoria = Categoria(nome)
+                    nova_categoria = Categoria(
+                        nome=nome
+                    )
 
-                    db.session.add(nova_categoria)
+                    db.session.add(
+                        nova_categoria
+                    )
+
                     db.session.commit()
 
                     flash(
@@ -245,9 +416,10 @@ def init_app(app):
                     )
 
             return redirect(
-                url_for('biblioteca_categoria')
+                url_for(
+                    'biblioteca_categoria'
+                )
             )
-
 
         categorias_banco = Categoria.query.all()
 
@@ -256,25 +428,46 @@ def init_app(app):
             categorias=categorias_banco
         )
 
-
     # ==========================================
     # CADASTRO DE USUÁRIO
     # ==========================================
 
-    @app.route('/cadastro', methods=['GET', 'POST'])
+    @app.route(
+        '/cadastro',
+        methods=['GET', 'POST']
+    )
     def cadastro():
 
         if request.method == 'POST':
 
-            email = request.form.get('email')
-            senha = request.form.get('senha')
+            email = request.form.get(
+                'email'
+            )
 
+            senha = request.form.get(
+                'senha'
+            )
 
-            # Verificando se já existe
+            # Verificando campos
+
+            if not email or not senha:
+
+                flash(
+                    'Preencha todos os campos.',
+                    'danger'
+                )
+
+                return redirect(
+                    url_for('cadastro')
+                )
+
+            # ==========================================
+            # VERIFICANDO SE O USUÁRIO EXISTE
+            # ==========================================
+
             usuario = Usuario.query.filter_by(
                 email=email
             ).first()
-
 
             if usuario:
 
@@ -292,23 +485,31 @@ def init_app(app):
                     url_for('cadastro')
                 )
 
+            # ==========================================
+            # CRIPTOGRAFANDO SENHA
+            # ==========================================
 
-            # Criptografando senha
             senha_com_hash = generate_password_hash(
                 senha,
                 method='scrypt'
             )
 
+            # ==========================================
+            # CRIANDO USUÁRIO
+            # ==========================================
 
             novo_usuario = Usuario(
+
                 email=email,
+
                 senha=senha_com_hash
             )
 
+            db.session.add(
+                novo_usuario
+            )
 
-            db.session.add(novo_usuario)
             db.session.commit()
-
 
             msg_cadastro = Markup(
                 "Cadastro realizado com sucesso! "
@@ -325,38 +526,51 @@ def init_app(app):
                 url_for('cadastro')
             )
 
-
         return render_template(
             'cadastro.html'
         )
-
 
     # ==========================================
     # LOGIN
     # ==========================================
 
-    @app.route('/login', methods=['GET', 'POST'])
+    @app.route(
+        '/login',
+        methods=['GET', 'POST']
+    )
     def login():
 
         if request.method == 'POST':
 
-            email = request.form.get('email')
-            senha = request.form.get('senha')
+            email = request.form.get(
+                'email'
+            )
 
+            senha = request.form.get(
+                'senha'
+            )
+
+            # ==========================================
+            # BUSCANDO USUÁRIO
+            # ==========================================
 
             usuario = Usuario.query.filter_by(
                 email=email
             ).first()
 
-
             if usuario:
 
-                if check_password_hash(
+                senha_correta = check_password_hash(
                     usuario.senha,
                     senha
-                ):
+                )
+
+                if senha_correta:
+
+                    # Salvando sessão
 
                     session['usuario_id'] = usuario.id
+
                     session['usuario_email'] = usuario.email
 
                     flash(
@@ -369,20 +583,36 @@ def init_app(app):
                         url_for('home')
                     )
 
-
             flash(
                 'E-mail ou senha incorretos.',
                 'danger'
             )
 
-
         return render_template(
             'login.html'
         )
 
+    # ==========================================
+    # LOGOUT
+    # ==========================================
+
+    @app.route('/logout')
+    def logout():
+
+        session.clear()
+
+        flash(
+            'Você saiu da sua conta.',
+            'success'
+        )
+
+        return redirect(
+            url_for('home')
+        )
 
     # ==========================================
-    # API GUTENDEX - LISTA DE LIVROS
+    # API GUTENDEX
+    # LISTA DE LIVROS
     # ==========================================
 
     @app.route('/apilivros')
@@ -390,46 +620,96 @@ def init_app(app):
 
         try:
 
-            # Endereço da API
-            url = 'https://gutendex.com/books/'
+            # URL CORRETA DA API
 
+            url = (
+                'https://gutendex.com/books/'
+            )
 
-            # Criando requisição
+            # ==========================================
+            # CRIANDO REQUISIÇÃO
+            # ==========================================
+
             requisicao = urllib.request.Request(
+
                 url,
+
                 headers={
                     'User-Agent': 'Mozilla/5.0'
                 }
             )
 
+            # ==========================================
+            # FAZENDO A REQUISIÇÃO
+            # ==========================================
 
-            # Fazendo a requisição
-            resposta = urllib.request.urlopen(
+            with urllib.request.urlopen(
                 requisicao,
-                timeout=10
+                timeout=20
+            ) as resposta:
+
+                dados = resposta.read()
+
+            # ==========================================
+            # CONVERTENDO JSON
+            # ==========================================
+
+            resultado = json.loads(
+                dados.decode('utf-8')
             )
 
+            # ==========================================
+            # PEGANDO LIVROS
+            # ==========================================
 
-            # Lendo os dados
-            dados = resposta.read()
-
-
-            # Transformando JSON em Python
-            resultado = json.loads(dados)
-
-
-            # Pegando somente os livros
             listaLivrosAPI = resultado.get(
                 'results',
                 []
             )
 
+            return render_template(
+                'apilivros.html',
+                listaLivros=listaLivrosAPI,
+                erro_api=None
+            )
+
+        # ==========================================
+        # TIMEOUT
+        # ==========================================
+
+        except TimeoutError:
+
+            erro_api = (
+                'A API demorou muito para responder. '
+                'Tente novamente.'
+            )
 
             return render_template(
                 'apilivros.html',
-                listaLivros=listaLivrosAPI
+                listaLivros=[],
+                erro_api=erro_api
             )
 
+        # ==========================================
+        # ERRO HTTP
+        # ==========================================
+
+        except urllib.error.HTTPError as erro:
+
+            print(
+                'ERRO HTTP NA API:',
+                erro
+            )
+
+            return render_template(
+                'apilivros.html',
+                listaLivros=[],
+                erro_api=f'Erro HTTP: {erro.code}'
+            )
+
+        # ==========================================
+        # OUTROS ERROS
+        # ==========================================
 
         except Exception as erro:
 
@@ -444,9 +724,9 @@ def init_app(app):
                 erro_api=str(erro)
             )
 
-
     # ==========================================
-    # API GUTENDEX - DETALHES DO LIVRO
+    # API GUTENDEX
+    # DETALHES DO LIVRO
     # ==========================================
 
     @app.route('/apilivros/<int:id>')
@@ -454,39 +734,96 @@ def init_app(app):
 
         try:
 
-            # URL do livro específico
-            url = f'https://gutendex.com/books/{id}'
+            # ==========================================
+            # URL CORRETA DO LIVRO
+            # ==========================================
 
+            url = (
+                f'https://gutendex.com/books/{id}'
+            )
 
-            # Criando requisição
+            # ==========================================
+            # CRIANDO REQUISIÇÃO
+            # ==========================================
+
             requisicao = urllib.request.Request(
+
                 url,
+
                 headers={
                     'User-Agent': 'Mozilla/5.0'
                 }
             )
 
+            # ==========================================
+            # FAZENDO REQUISIÇÃO
+            # ==========================================
 
-            # Fazendo requisição
-            resposta = urllib.request.urlopen(
+            with urllib.request.urlopen(
                 requisicao,
-                timeout=10
+                timeout=20
+            ) as resposta:
+
+                dados = resposta.read()
+
+            # ==========================================
+            # CONVERTENDO JSON
+            # ==========================================
+
+            livroInfo = json.loads(
+                dados.decode('utf-8')
             )
 
-
-            # Lendo dados
-            dados = resposta.read()
-
-
-            # Convertendo JSON
-            livroInfo = json.loads(dados)
-
+            # ==========================================
+            # EXIBINDO INFORMAÇÕES
+            # ==========================================
 
             return render_template(
                 'livroInfo.html',
                 livroInfo=livroInfo
             )
 
+        # ==========================================
+        # TIMEOUT
+        # ==========================================
+
+        except TimeoutError:
+
+            return render_template(
+                'erro.html',
+                erro=(
+                    'A API demorou muito para responder. '
+                    'Tente novamente.'
+                )
+            )
+
+        # ==========================================
+        # LIVRO NÃO ENCONTRADO
+        # ==========================================
+
+        except urllib.error.HTTPError as erro:
+
+            if erro.code == 404:
+
+                mensagem = (
+                    'Livro não encontrado.'
+                )
+
+            else:
+
+                mensagem = (
+                    f'Erro ao acessar a API. '
+                    f'Código: {erro.code}'
+                )
+
+            return render_template(
+                'erro.html',
+                erro=mensagem
+            )
+
+        # ==========================================
+        # OUTROS ERROS
+        # ==========================================
 
         except Exception as erro:
 
@@ -495,12 +832,88 @@ def init_app(app):
                 erro
             )
 
-            return f'''
-                <div style="font-family: Arial; padding: 30px;">
-                    <h2>Livro não encontrado</h2>
-                    <p>Erro: {erro}</p>
-                    <a href="/apilivros">
-                        Voltar para os livros
-                    </a>
-                </div>
-            '''
+            return render_template(
+                'erro.html',
+                erro=str(erro)
+            )
+
+    # ==========================================
+    # PESQUISAR LIVROS NA API
+    # ==========================================
+
+    @app.route('/pesquisar')
+    def pesquisar():
+
+        pesquisa = request.args.get(
+            'pesquisa',
+            ''
+        ).strip()
+
+        # Se não digitou nada
+
+        if not pesquisa:
+
+            return redirect(
+                url_for('apilivros')
+            )
+
+        try:
+
+            # Codificando o texto pesquisado
+
+            pesquisa_codificada = urllib.parse.quote(
+                pesquisa
+            )
+
+            # URL de pesquisa
+
+            url = (
+                'https://gutendex.com/books/'
+                f'?search={pesquisa_codificada}'
+            )
+
+            requisicao = urllib.request.Request(
+
+                url,
+
+                headers={
+                    'User-Agent': 'Mozilla/5.0'
+                }
+            )
+
+            with urllib.request.urlopen(
+                requisicao,
+                timeout=20
+            ) as resposta:
+
+                dados = resposta.read()
+
+            resultado = json.loads(
+                dados.decode('utf-8')
+            )
+
+            listaLivrosAPI = resultado.get(
+                'results',
+                []
+            )
+
+            return render_template(
+                'apilivros.html',
+                listaLivros=listaLivrosAPI,
+                pesquisa=pesquisa,
+                erro_api=None
+            )
+
+        except Exception as erro:
+
+            print(
+                'ERRO NA PESQUISA:',
+                erro
+            )
+
+            return render_template(
+                'apilivros.html',
+                listaLivros=[],
+                pesquisa=pesquisa,
+                erro_api=str(erro)
+            )
